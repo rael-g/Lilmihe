@@ -7,7 +7,11 @@
     <Nullable>enable</Nullable>
     <PackageId>Lilmihe.Tool</PackageId>
     <AssemblyName>Lilmihe</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
+    <!-- Targets 8.0 so it still builds for anyone on that SDK, but runs on whatever major runtime
+         is installed. Without this, a machine with only .NET 10 gets "You must install or update
+         .NET" from a tool that has no reason to care which major version it is on. -->
+    <RollForward>LatestMajor</RollForward>
   </PropertyGroup>
 
   <ItemGroup>

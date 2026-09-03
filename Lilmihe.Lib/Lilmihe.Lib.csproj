@@ -8,13 +8,15 @@
   <PropertyGroup>
     <PackageId>Lilmihe.Lib</PackageId>
     <Authors>Israel Galvan</Authors>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <Product>Lilmihe</Product>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageLicenseFile>LICENCE.txt</PackageLicenseFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <RepositoryUrl>https://github.com/Rael-G/Lilmihe</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Rael-G/Lilmihe</PackageProjectUrl>
-    <PackageTags>Migration, SQLite, Postgres, SQLServer, Oracle, MySQL</PackageTags>
+    <!-- SQLite only. The lib talks plain ADO.NET and still aims to be universal, but listing five
+         engines nobody has run it against is a claim the package cannot back. -->
+    <PackageTags>Migration, SQLite</PackageTags>
     <Description>
       Lilmihe is a versatile database migration tool designed to simplify the process of applying SQL scripts to a database.
     </Description>
@@ -22,10 +24,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapper" Version="2.1.35" />
     <None Include="../README.md" Pack="true" PackagePath="/" />
-    <None Include="../LICENSE.txt" Pack="true" PackagePath="LICENCE.txt" />
-    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <None Include="../LICENSE.txt" Pack="true" PackagePath="/" />
   </ItemGroup>
 
 </Project>

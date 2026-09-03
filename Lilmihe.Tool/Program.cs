@@ -45,7 +45,6 @@ public partial class Program
 
         using ILoggerFactory factory = LoggerFactory.Create(builder => builder.AddConsole());
         ILogger logger = factory.CreateLogger("Lilmihe");
-        factory.Dispose();
 
         var result = await migrator.Migrate();
 
@@ -76,7 +75,11 @@ public partial class Program
             failMessage += !string.IsNullOrEmpty(result.Message)? "\n" + result.Message : string.Empty;
             failMessage += (result.FailedFile != null)? "\nFailed File: " + result.FailedFile : string.Empty;
             failMessage += (result.FailedCommand != null)? "\nFailed Command: " + result.FailedCommand : string.Empty;
-            failMessage += (result.Error != null)? "\nError: " + result.Error.Message : string.Empty;
+            // Not when it only repeats Message: a failure the library explains itself carries the
+            // same text in both, and printing it twice reads like two separate problems.
+            failMessage += (result.Error != null && result.Error.Message != result.Message)
+                ? "\nError: " + result.Error.Message
+                : string.Empty;
         }
 
         if (!string.IsNullOrEmpty(failMessage))
